@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-27T00:03:20+00:00",
+  "generated": "2026-11-30T18:45:00+00:00",
   "sources": {
     "inegi_mg_ageb": {
       "id": "inegi_mg_ageb",
@@ -8,7 +8,7 @@
       "license": "INEGI Términos de libre uso de la información (compatible CC-BY 4.0)",
       "publisher": "INEGI",
       "vintage": "INEGI. Marco Geoestadístico, diciembre de 2025",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "Boundaries are Dec 2025; census statistics are 2020 and joined by CVEGEO. AGEBs created after 2020 have no census figures.",
       "modeled": false
@@ -20,7 +20,7 @@
       "license": "INEGI Términos de libre uso de la información",
       "publisher": "INEGI",
       "vintage": "2020",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "'*' cells (confidentiality, < 3 dwellings) are treated as missing, never as zero.",
       "modeled": false
@@ -32,7 +32,7 @@
       "license": "CC-BY 4.0",
       "publisher": "CONAPO",
       "vintage": "2020",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "File: https://repodatos.atdt.gob.mx/api_update/conapo/indices_marginacion/imu_2020.csv",
       "modeled": false
@@ -44,7 +44,7 @@
       "license": "CC-BY 4.0",
       "publisher": "CONEVAL",
       "vintage": "2020",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "File: https://repodatos.atdt.gob.mx/api_update/coneval/rezago_social/grs_ageb_2020.csv",
       "modeled": false
@@ -56,7 +56,7 @@
       "license": "ODbL 1.0 — © OpenStreetMap contributors",
       "publisher": "OpenStreetMap contributors",
       "vintage": "live",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "bbox (28.9, -111.15, 29.25, -110.85)",
       "modeled": false
@@ -68,7 +68,7 @@
       "license": "CC-BY 4.0 (derived)",
       "publisher": "Hermosillo: The Living Map",
       "vintage": "derived",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "k-means of population-weighted AGEB centroids; not an official district.",
       "modeled": true
@@ -104,9 +104,9 @@
       "license": "Por observación: CC0 / CC BY / CC BY-NC (se excluyen las de todos los derechos reservados)",
       "publisher": "iNaturalist",
       "vintage": "en vivo",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
-      "notes": "17,505 observaciones; 4,683 sin licencia abierta excluidas; 366 con ubicación oculta (no se dibujan).",
+      "notes": "17,517 observaciones; 4,686 sin licencia abierta excluidas; 368 con ubicación oculta (no se dibujan).",
       "modeled": false
     },
     "landsat_lst": {
@@ -128,7 +128,7 @@
       "license": "Dominio público (NASA)",
       "publisher": "NASA POWER",
       "vintage": "diario, con unos días de retraso",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "Producto de reanálisis (MERRA-2/GEOS) en celda de ~0.5°; es un valor para toda la ciudad.",
       "modeled": true
@@ -139,10 +139,10 @@
       "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
       "license": "Copernicus Sentinel data (uso libre con atribución)",
       "publisher": "Copernicus / ESA — Sentinel-2 (vía Microsoft Planetary Computer)",
-      "vintage": "2026-10-27 a 2026-11-26",
-      "retrieved": "2026-11-26",
+      "vintage": "2026-10-31 a 2026-11-30",
+      "retrieved": "2026-11-30",
       "status": "ok",
-      "notes": "Mediana por píxel de 14 pasadas despejadas (2026-10-27 a 2026-11-26); hace un año: 20 pasadas. Nubes quitadas con la clasificación SCL.",
+      "notes": "Mediana por píxel de 20 pasadas despejadas (2026-10-31 a 2026-11-30); hace un año: 19 pasadas. Nubes quitadas con la clasificación SCL.",
       "modeled": false
     },
     "esa_worldcover": {
@@ -152,7 +152,7 @@
       "license": "CC-BY 4.0",
       "publisher": "ESA WorldCover consortium",
       "vintage": "2021",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "Clasificación por satélite; los árboles dibujados son un indicador, no un inventario.",
       "modeled": true
@@ -164,7 +164,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "edición 2026-11 (publicada 2026-11-25)",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "39145 establecimientos en el municipio 030; 202 sin AGEB urbana. Empleos por AGEB estimados con el punto medio del rango PER_OCU (251+ = 300).",
       "modeled": false
@@ -176,7 +176,7 @@
       "license": "Dominio público",
       "publisher": "Natural Earth",
       "vintage": "5.1",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "Contorno aproximado de la costa (escala 1:10 millones).",
       "modeled": false
@@ -188,7 +188,7 @@
       "license": "Términos de Libre Uso MX (datos de CONAGUA); documentación del archivo CC BY 4.0",
       "publisher": "CONAGUA (copia íntegra en Zenodo, Gómez-Arias y Moctezuma)",
       "vintage": "corte 2025-06 (último registro 2025-06-11)",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "2146 pozos y tomas en el municipio 030, 4 sin coordenadas válidas. Volúmenes = lo que autoriza cada título al año, no lo que se bombea. Personas físicas sin nombre y con ubicación redondeada.",
       "modeled": false
@@ -200,7 +200,7 @@
       "license": "Términos de Libre Uso MX",
       "publisher": "SMN / CONAGUA",
       "vintage": "al 2026-11-15",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "Cada 15 días desde 2003. Celda vacía = sin sequía (según la hoja NOTAS del archivo).",
       "modeled": false
@@ -212,7 +212,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "11/2025",
-      "retrieved": "2026-11-26",
+      "retrieved": "2026-11-30",
       "status": "ok",
       "notes": "Official colonia names and types (no shapes); used only to write names.",
       "modeled": false
@@ -224,7 +224,7 @@
       "sources": [
         "osm"
       ],
-      "count": 86
+      "count": 87
     },
     "water_parks": {
       "status": "ok",
@@ -276,7 +276,7 @@
         "inaturalist",
         "inegi_mg_ageb"
       ],
-      "count": 12456
+      "count": 12463
     },
     "work": {
       "status": "ok",

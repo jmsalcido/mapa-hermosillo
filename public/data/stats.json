@@ -53,11 +53,11 @@
       55.8
     ],
     "ndvi": [
-      0.103,
-      0.12,
-      0.139,
-      0.178,
-      0.232
+      0.106,
+      0.122,
+      0.142,
+      0.177,
+      0.227
     ],
     "j_dens": [
       200,
@@ -619,8 +619,8 @@
   },
   "green": {
     "window": [
-      "2026-10-27",
-      "2026-11-26"
+      "2026-10-31",
+      "2026-11-30"
     ],
     "scenes_now": [
       "2026-11-04 12RWT",
@@ -636,12 +636,15 @@
       "2026-11-19 12RVS",
       "2026-11-24 12RWT",
       "2026-11-24 12RVT",
-      "2026-11-24 12RVS"
+      "2026-11-24 12RVS",
+      "2026-11-26 12RWT",
+      "2026-11-26 12RVT",
+      "2026-11-26 12RVS",
+      "2026-11-29 12RWT",
+      "2026-11-29 12RVT",
+      "2026-11-29 12RVS"
     ],
     "scenes_ago": [
-      "2025-10-30 12RWT",
-      "2025-10-30 12RVT",
-      "2025-10-30 12RVS",
       "2025-11-04 12RWT",
       "2025-11-04 12RVT",
       "2025-11-04 12RVS",
@@ -658,40 +661,26 @@
       "2025-11-14 12RVS",
       "2025-11-24 12RWT",
       "2025-11-24 12RVT",
-      "2025-11-24 12RVS"
+      "2025-11-24 12RVS",
+      "2025-11-29 12RWT",
+      "2025-11-29 12RVS"
     ],
-    "city_ndvi": 0.181,
-    "city_p_green": 17.1,
-    "city_ndvi_ago": 0.174,
+    "city_ndvi": 0.18,
+    "city_p_green": 16.3,
+    "city_ndvi_ago": 0.173,
     "city_p_tree": 6.6,
     "n_trees": 6030
   },
   "weather": {
     "latest": {
-      "date": "2026-11-23",
-      "tmax": 25.7
+      "date": "2026-11-26",
+      "tmax": 32.3
     },
     "week_max": {
-      "date": "2026-11-19",
-      "tmax": 27.6
+      "date": "2026-11-26",
+      "tmax": 32.3
     },
     "series": [
-      {
-        "date": "2026-11-05",
-        "tmax": 29.9
-      },
-      {
-        "date": "2026-11-06",
-        "tmax": 29.6
-      },
-      {
-        "date": "2026-11-07",
-        "tmax": 28.9
-      },
-      {
-        "date": "2026-11-08",
-        "tmax": 30.3
-      },
       {
         "date": "2026-11-09",
         "tmax": 31.3
@@ -751,43 +740,49 @@
       {
         "date": "2026-11-23",
         "tmax": 25.7
+      },
+      {
+        "date": "2026-11-24",
+        "tmax": 28.4
+      },
+      {
+        "date": "2026-11-25",
+        "tmax": 30.2
+      },
+      {
+        "date": "2026-11-26",
+        "tmax": 32.3
       }
     ]
   },
   "wildlife": {
-    "total": 12822,
-    "excluded_unlicensed": 4683,
-    "obscured": 366,
-    "placed": 12456,
-    "in_ageb": 6082,
-    "species": 891,
+    "total": 12831,
+    "excluded_unlicensed": 4686,
+    "obscured": 368,
+    "placed": 12463,
+    "in_ageb": 6083,
+    "species": 893,
     "groups": {
-      "ins": 3776,
-      "ave": 6804,
+      "ins": 3782,
+      "ave": 6808,
       "rep": 1630,
-      "mam": 268,
-      "otr": 344
+      "mam": 266,
+      "otr": 345
     },
     "week": {
-      "from": "2026-11-19",
-      "to": "2026-11-26",
-      "new": 17,
+      "from": "2026-11-23",
+      "to": "2026-11-30",
+      "new": 11,
       "groups": {
-        "ins": 11,
-        "ave": 4,
-        "mam": 2
+        "ave": 8,
+        "ins": 3
       },
       "top": [
-        "Mariposa pasionaria motas blancas",
-        "Rayadora vigilante negra",
-        "Mariposa cara de perro sureña"
+        "Paloma Alas Blancas",
+        "Gavilán de Cooper",
+        "Pato pico anillado"
       ],
-      "firsts": [
-        [
-          "Saltarín cubano",
-          "Chiomara mithrax"
-        ]
-      ]
+      "firsts": []
     }
   },
   "ranges": {
