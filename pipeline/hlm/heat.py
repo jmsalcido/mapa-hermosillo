@@ -26,7 +26,7 @@ from .common import BBOX, CITY_CENTER, OUT, TODAY, UA, Manifest, Provenance, wri
 
 STAC = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
 TOKEN = "https://planetarycomputer.microsoft.com/api/sas/v1/token/landsat-c2-l2"
-SUMMERS = (2023, 2024, 2025)
+SUMMERS = (2024, 2025, 2026)  # the last three complete summers; move it on each autumn
 MAX_CLOUD = 5
 PATH_ROW = ("035", "040")
 UTM = "EPSG:32612"

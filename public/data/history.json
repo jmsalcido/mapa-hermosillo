@@ -71,15 +71,15 @@
     },
     {
       "week": "2026-W50",
-      "date": "2026-12-11",
+      "date": "2026-12-13",
       "wildlife_total": 12877,
       "wildlife_new": 9,
       "wildlife_groups": {
         "ave": 8,
         "rep": 1
       },
-      "tmax_week": 32.3,
-      "tmax_week_date": "2026-11-26",
+      "tmax_week": 29.1,
+      "tmax_week_date": "2026-12-10",
       "work_edition": "2026-11",
       "work_total": 39145,
       "drought_level": 0,
