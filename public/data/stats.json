@@ -669,42 +669,14 @@
   },
   "weather": {
     "latest": {
-      "date": "2026-12-01",
-      "tmax": 27.7
+      "date": "2026-12-10",
+      "tmax": 29.1
     },
     "week_max": {
-      "date": "2026-11-26",
-      "tmax": 32.3
+      "date": "2026-12-10",
+      "tmax": 29.1
     },
     "series": [
-      {
-        "date": "2026-11-16",
-        "tmax": 29.0
-      },
-      {
-        "date": "2026-11-17",
-        "tmax": 26.0
-      },
-      {
-        "date": "2026-11-18",
-        "tmax": 27.3
-      },
-      {
-        "date": "2026-11-19",
-        "tmax": 27.6
-      },
-      {
-        "date": "2026-11-20",
-        "tmax": 27.5
-      },
-      {
-        "date": "2026-11-21",
-        "tmax": 24.3
-      },
-      {
-        "date": "2026-11-22",
-        "tmax": 25.8
-      },
       {
         "date": "2026-11-23",
         "tmax": 25.7
@@ -740,35 +712,72 @@
       {
         "date": "2026-12-01",
         "tmax": 27.7
+      },
+      {
+        "date": "2026-12-02",
+        "tmax": 23.9
+      },
+      {
+        "date": "2026-12-03",
+        "tmax": 24.2
+      },
+      {
+        "date": "2026-12-04",
+        "tmax": 23.8
+      },
+      {
+        "date": "2026-12-05",
+        "tmax": 24.0
+      },
+      {
+        "date": "2026-12-06",
+        "tmax": 24.0
+      },
+      {
+        "date": "2026-12-07",
+        "tmax": 23.7
+      },
+      {
+        "date": "2026-12-08",
+        "tmax": 23.2
+      },
+      {
+        "date": "2026-12-09",
+        "tmax": 25.7
+      },
+      {
+        "date": "2026-12-10",
+        "tmax": 29.1
       }
     ]
   },
   "wildlife": {
-    "total": 12877,
-    "excluded_unlicensed": 4702,
-    "obscured": 369,
-    "placed": 12508,
-    "in_ageb": 6102,
-    "species": 893,
+    "total": 12894,
+    "excluded_unlicensed": 4706,
+    "obscured": 371,
+    "placed": 12523,
+    "in_ageb": 6109,
+    "species": 895,
     "groups": {
-      "ins": 3812,
-      "ave": 6820,
-      "rep": 1634,
-      "mam": 266,
+      "ins": 3816,
+      "ave": 6829,
+      "rep": 1636,
+      "mam": 268,
       "otr": 345
     },
     "week": {
-      "from": "2026-11-30",
-      "to": "2026-12-07",
+      "from": "2026-12-07",
+      "to": "2026-12-14",
       "new": 9,
       "groups": {
-        "ave": 8,
-        "rep": 1
+        "rep": 1,
+        "mam": 2,
+        "ave": 6
       },
       "top": [
-        "Zopilote común",
-        "Garza dedos dorados",
-        "Jicotea yaqui"
+        "Serpiente ciega afroasiática",
+        "Venado bura",
+        "Ardillón de Rocas"
       ],
       "firsts": []
     }
