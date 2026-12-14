@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2   # this action publishes no major tag
       # Restore the newest cache of downloaded sources; a fresh one is saved after the pipeline (even if a
       # later step fails), so the slow first-time downloads happen only once.
       - name: Restore source cache
