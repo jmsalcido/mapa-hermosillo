@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T19:12:01+00:00",
+  "generated": "2026-12-14T19:33:07+00:00",
   "sources": {
     "inegi_mg_ageb": {
       "id": "inegi_mg_ageb",
@@ -57,8 +57,8 @@
       "publisher": "OpenStreetMap contributors",
       "vintage": "live",
       "retrieved": "2026-12-14",
-      "status": "ok",
-      "notes": "bbox (28.9, -111.15, 29.25, -110.85)",
+      "status": "partial",
+      "notes": "Overpass failed on every endpoint: Expecting value: line 1 column 1 (char 0)",
       "modeled": false
     },
     "hlm_realms": {
@@ -231,7 +231,9 @@
         "osm"
       ],
       "count": 86,
-      "retrieved": "2026-12-14"
+      "retrieved": "2026-12-14",
+      "kept": true,
+      "reason": "Overpass failed on every endpoint: Expecting value: line 1 column 1 (char 0)"
     },
     "water_parks": {
       "status": "ok",
