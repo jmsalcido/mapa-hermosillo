@@ -42,7 +42,9 @@ POWER = "https://power.larc.nasa.gov/api/temporal/daily/point"
 def _json(url: str, body: dict | None = None, retries: int = 5) -> dict:
     """GET/POST JSON. Planetary Computer answers short-lived 5xx now and then: retry those with backoff,
     and say which endpoint failed (and what it answered) so a lasting outage is easy to read in the log."""
-    headers = {"User-Agent": UA, "Content-Type": "application/json"}
+    headers = {"User-Agent": UA}
+    if body:
+        headers["Content-Type"] = "application/json"  # only on POST: a GET with a body type is malformed
     if os.environ.get("PC_SDK_SUBSCRIPTION_KEY") and "planetarycomputer" in url:
         headers["Ocp-Apim-Subscription-Key"] = os.environ["PC_SDK_SUBSCRIPTION_KEY"]
     data = json.dumps(body).encode() if body else None
@@ -56,7 +58,8 @@ def _json(url: str, body: dict | None = None, retries: int = 5) -> dict:
         except urllib.error.HTTPError as e:
             detail = e.read()[:200].decode("utf-8", "replace").strip()
             err = RuntimeError(f"{where}: HTTP {e.code} {e.reason} {detail}".strip())
-            if e.code < 500 and e.code != 429:
+            # a 4xx, or a gateway reporting that the service itself refused the request, will not pass on retry
+            if (e.code < 500 and e.code != 429) or "Backend returned 4" in detail:
                 raise err from e
         except (urllib.error.URLError, TimeoutError) as e:
             err = RuntimeError(f"{where}: {e}")
