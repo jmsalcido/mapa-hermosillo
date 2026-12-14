@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T18:49:43+00:00",
+  "generated": "2026-12-12T02:36:11+00:00",
   "sources": {
     "inegi_mg_ageb": {
       "id": "inegi_mg_ageb",
@@ -8,7 +8,7 @@
       "license": "INEGI Términos de libre uso de la información (compatible CC-BY 4.0)",
       "publisher": "INEGI",
       "vintage": "INEGI. Marco Geoestadístico, diciembre de 2025",
-      "retrieved": "2026-12-07",
+      "retrieved": "2026-12-11",
       "status": "ok",
       "notes": "Boundaries are Dec 2025; census statistics are 2020 and joined by CVEGEO. AGEBs created after 2020 have no census figures.",
       "modeled": false
@@ -20,7 +20,7 @@
       "license": "INEGI Términos de libre uso de la información",
       "publisher": "INEGI",
       "vintage": "2020",
-      "retrieved": "2026-12-07",
+      "retrieved": "2026-12-11",
       "status": "ok",
       "notes": "'*' cells (confidentiality, < 3 dwellings) are treated as missing, never as zero.",
       "modeled": false
@@ -32,7 +32,7 @@
       "license": "CC-BY 4.0",
       "publisher": "CONAPO",
       "vintage": "2020",
-      "retrieved": "2026-12-07",
+      "retrieved": "2026-12-11",
       "status": "ok",
       "notes": "File: https://repodatos.atdt.gob.mx/api_update/conapo/indices_marginacion/imu_2020.csv",
       "modeled": false
@@ -44,7 +44,7 @@
       "license": "CC-BY 4.0",
       "publisher": "CONEVAL",
       "vintage": "2020",
-      "retrieved": "2026-12-07",
+      "retrieved": "2026-12-11",
       "status": "ok",
       "notes": "File: https://repodatos.atdt.gob.mx/api_update/coneval/rezago_social/grs_ageb_2020.csv",
       "modeled": false
@@ -68,7 +68,7 @@
       "license": "CC-BY 4.0 (derived)",
       "publisher": "Hermosillo: The Living Map",
       "vintage": "derived",
-      "retrieved": "2026-12-07",
+      "retrieved": "2026-12-11",
       "status": "ok",
       "notes": "k-means of population-weighted AGEB centroids; not an official district.",
       "modeled": true
@@ -139,10 +139,10 @@
       "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
       "license": "Copernicus Sentinel data (uso libre con atribución)",
       "publisher": "Copernicus / ESA — Sentinel-2 (vía Microsoft Planetary Computer)",
-      "vintage": "últimos 30 días",
-      "retrieved": "2026-12-07",
-      "status": "unavailable",
-      "notes": "HTTP Error 502: Bad Gateway",
+      "vintage": "2026-11-11 a 2026-12-11",
+      "retrieved": "2026-12-11",
+      "status": "ok",
+      "notes": "Mediana por píxel de 17 pasadas despejadas (2026-11-11 a 2026-12-11); hace un año: 18 pasadas. Nubes quitadas con la clasificación SCL.",
       "modeled": false
     },
     "esa_worldcover": {
@@ -152,7 +152,7 @@
       "license": "CC-BY 4.0",
       "publisher": "ESA WorldCover consortium",
       "vintage": "2021",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-11",
       "status": "ok",
       "notes": "Clasificación por satélite; los árboles dibujados son un indicador, no un inventario.",
       "modeled": true
@@ -176,7 +176,7 @@
       "license": "Dominio público",
       "publisher": "Natural Earth",
       "vintage": "5.1",
-      "retrieved": "2026-12-07",
+      "retrieved": "2026-12-11",
       "status": "ok",
       "notes": "Contorno aproximado de la costa (escala 1:10 millones).",
       "modeled": false
@@ -264,12 +264,12 @@
       ]
     },
     "green": {
-      "status": "unavailable",
+      "status": "ok",
       "sources": [
         "sentinel2_ndvi",
         "esa_worldcover"
       ],
-      "reason": "HTTP Error 502: Bad Gateway"
+      "retrieved": "2026-12-11"
     },
     "wildlife": {
       "status": "ok",

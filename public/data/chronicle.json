@@ -2,6 +2,22 @@
   "entries": [
     {
       "week": "2026-W50",
+      "date": "2026-12-11",
+      "kind": "green_year",
+      "title": "¿Qué tan verde está la ciudad?",
+      "es": "La ciudad está 5% más verde que en estas mismas fechas del año pasado. Donde más subió: Frontera del Poniente (+16%).",
+      "source": "Satélites Sentinel-2 (Copernicus)"
+    },
+    {
+      "week": "2026-W50",
+      "date": "2026-12-11",
+      "kind": "green_week",
+      "title": "El verde esta semana",
+      "es": "Esta semana el verde subió 4% en Balderrama.",
+      "source": "Satélites Sentinel-2 (Copernicus)"
+    },
+    {
+      "week": "2026-W50",
       "date": "2026-12-07",
       "kind": "wildlife",
       "title": "Animales de la semana",
