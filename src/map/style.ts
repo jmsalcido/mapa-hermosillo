@@ -1,4 +1,6 @@
-import type { StyleSpecification } from 'maplibre-gl'
+import type { Map as MLMap, StyleSpecification } from 'maplibre-gl'
+
+type PaintName = Parameters<MLMap['setPaintProperty']>[1]
 import { dataUrl } from '../data'
 import type { Skin } from '../skin'
 
@@ -30,7 +32,7 @@ export const PALETTES = {
 export type Palette = typeof PALETTES.norteno
 
 /** [layer id, paint property, palette key]: applied on load and whenever the skin changes. */
-export const SKIN_PAINT: [string, string, keyof Palette][] = [
+export const SKIN_PAINT: [string, PaintName, keyof Palette][] = [
   ['sea', 'fill-color', 'sea'],
   ['sea-edge', 'line-color', 'seaEdge'],
   ['sea-ripple', 'line-color', 'ripple'],

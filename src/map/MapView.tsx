@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react'
-import maplibregl, { type Map as MLMap, type MapGeoJSONFeature } from 'maplibre-gl'
+import * as maplibregl from 'maplibre-gl'
+// MapLibre 6 is ESM-only and cannot find its worker inside a bundle: point it at the file Vite emits.
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
+import type { Map as MLMap, MapGeoJSONFeature } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { baseStyle, PALETTES, SKIN_PAINT } from './style'
 import type { Skin } from '../skin'
@@ -12,6 +15,8 @@ import { addWaterImages, WATER_USES, type WaterUse } from '../art/water'
 import { realmBannerSVG } from '../art/heraldry'
 import { realmLabel } from '../atlasNames'
 import { tokenMinZoom, tokenSVG } from '../art/tokens'
+
+maplibregl.setWorkerUrl(workerUrl)
 
 export type Tier = 'realm' | 'county' | 'block'
 export const tierOf = (z: number): Tier => (z < 12 ? 'realm' : z < 14.2 ? 'county' : 'block')
@@ -682,7 +687,7 @@ export function MapView({ data, mode, skin, wealthPrimary, selected, onHover, on
     const map = mapRef.current
     if (!map || !map.getLayer('fill-realm')) return
     const P = PALETTES[skinRef.current]
-    for (const [id, prop, k] of SKIN_PAINT) if (map.getLayer(id)) map.setPaintProperty(id, prop, P[k])
+    for (const [id, prop, k] of SKIN_PAINT) if (map.getLayer(id)) map.setPaintProperty(id, prop, P[k] as never)
     renderBannerText()
     map.fire('moveend') // re-run banner declutter: sizes differ per skin
   }
