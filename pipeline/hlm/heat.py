@@ -17,7 +17,9 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import time
 import urllib.parse
+import urllib.error
 import urllib.request
 
 import numpy as np
@@ -37,13 +39,32 @@ QA_BAD = (1 << 0) | (1 << 1) | (1 << 2) | (1 << 3) | (1 << 4)
 POWER = "https://power.larc.nasa.gov/api/temporal/daily/point"
 
 
-def _json(url: str, body: dict | None = None) -> dict:
+def _json(url: str, body: dict | None = None, retries: int = 5) -> dict:
+    """GET/POST JSON. Planetary Computer answers short-lived 5xx now and then: retry those with backoff,
+    and say which endpoint failed (and what it answered) so a lasting outage is easy to read in the log."""
     headers = {"User-Agent": UA, "Content-Type": "application/json"}
     if os.environ.get("PC_SDK_SUBSCRIPTION_KEY") and "planetarycomputer" in url:
         headers["Ocp-Apim-Subscription-Key"] = os.environ["PC_SDK_SUBSCRIPTION_KEY"]
-    req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers=headers)
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.loads(r.read())
+    data = json.dumps(body).encode() if body else None
+    where = urllib.parse.urlsplit(url).path
+    wait = 10
+    for attempt in range(1, retries + 1):
+        try:
+            req = urllib.request.Request(url, data=data, headers=headers)
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            detail = e.read()[:200].decode("utf-8", "replace").strip()
+            err = RuntimeError(f"{where}: HTTP {e.code} {e.reason} {detail}".strip())
+            if e.code < 500 and e.code != 429:
+                raise err from e
+        except (urllib.error.URLError, TimeoutError) as e:
+            err = RuntimeError(f"{where}: {e}")
+        if attempt == retries:
+            raise err
+        print(f"  ! {where}: attempt {attempt} failed ({err}); retrying in {wait}s")
+        time.sleep(wait)
+        wait *= 2
 
 
 def _scenes() -> list[dict]:
@@ -116,6 +137,7 @@ def _build_heat(manifest: Manifest, agebs: list[dict]) -> dict:
         items = _scenes()
         token = _json(TOKEN)["token"]
     except Exception as e:  # noqa: BLE001
+        print(f"  ! heat: Planetary Computer failed: {e}")
         prov.status, prov.notes = "unavailable", str(e)
         manifest.add(prov)
         manifest.layer("heat", "unavailable", ["landsat_lst"], reason=str(e))

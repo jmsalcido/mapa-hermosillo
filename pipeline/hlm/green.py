@@ -138,6 +138,7 @@ def build_green(manifest: Manifest, agebs: list[dict]) -> dict:
         T10, w10, h10 = _grid(10.0)
         lc = _worldcover(T10, w10, h10, tok_wc)
     except Exception as e:  # noqa: BLE001
+        print(f"  ! green: Planetary Computer failed: {e}")
         p_s2.status, p_s2.notes = "unavailable", str(e)
         manifest.add(p_s2)
         manifest.layer("green", "unavailable", ["sentinel2_ndvi", "esa_worldcover"], reason=str(e))
