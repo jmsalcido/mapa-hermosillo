@@ -667,8 +667,8 @@
   },
   "weather": {
     "latest": {
-      "date": "2026-12-10",
-      "tmax": 29.1
+      "date": "2026-12-11",
+      "tmax": 28.1
     },
     "week_max": {
       "date": "2026-12-10",
@@ -746,19 +746,23 @@
       {
         "date": "2026-12-10",
         "tmax": 29.1
+      },
+      {
+        "date": "2026-12-11",
+        "tmax": 28.1
       }
     ]
   },
   "wildlife": {
-    "total": 12894,
-    "excluded_unlicensed": 4706,
+    "total": 12898,
+    "excluded_unlicensed": 4707,
     "obscured": 371,
-    "placed": 12523,
-    "in_ageb": 6109,
+    "placed": 12527,
+    "in_ageb": 6110,
     "species": 895,
     "groups": {
       "ins": 3816,
-      "ave": 6829,
+      "ave": 6833,
       "rep": 1636,
       "mam": 268,
       "otr": 345
@@ -766,16 +770,16 @@
     "week": {
       "from": "2026-12-07",
       "to": "2026-12-14",
-      "new": 9,
+      "new": 13,
       "groups": {
         "rep": 1,
         "mam": 2,
-        "ave": 6
+        "ave": 10
       },
       "top": [
+        "Ánade azulón doméstico",
         "Serpiente ciega afroasiática",
-        "Venado bura",
-        "Ardillón de Rocas"
+        "Venado bura"
       ],
       "firsts": []
     }
