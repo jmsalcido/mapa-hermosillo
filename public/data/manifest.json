@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T03:21:47+00:00",
+  "generated": "2026-12-14T04:39:36+00:00",
   "sources": {
     "inegi_mg_ageb": {
       "id": "inegi_mg_ageb",
@@ -8,7 +8,7 @@
       "license": "INEGI Términos de libre uso de la información (compatible CC-BY 4.0)",
       "publisher": "INEGI",
       "vintage": "INEGI. Marco Geoestadístico, diciembre de 2025",
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "status": "ok",
       "notes": "Boundaries are Dec 2025; census statistics are 2020 and joined by CVEGEO. AGEBs created after 2020 have no census figures.",
       "modeled": false
@@ -20,7 +20,7 @@
       "license": "INEGI Términos de libre uso de la información",
       "publisher": "INEGI",
       "vintage": "2020",
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "status": "ok",
       "notes": "'*' cells (confidentiality, < 3 dwellings) are treated as missing, never as zero.",
       "modeled": false
@@ -32,7 +32,7 @@
       "license": "CC-BY 4.0",
       "publisher": "CONAPO",
       "vintage": "2020",
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "status": "ok",
       "notes": "File: https://repodatos.atdt.gob.mx/api_update/conapo/indices_marginacion/imu_2020.csv",
       "modeled": false
@@ -44,7 +44,7 @@
       "license": "CC-BY 4.0",
       "publisher": "CONEVAL",
       "vintage": "2020",
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "status": "ok",
       "notes": "File: https://repodatos.atdt.gob.mx/api_update/coneval/rezago_social/grs_ageb_2020.csv",
       "modeled": false
@@ -68,7 +68,7 @@
       "license": "CC-BY 4.0 (derived)",
       "publisher": "Hermosillo: The Living Map",
       "vintage": "derived",
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "status": "ok",
       "notes": "k-means of population-weighted AGEB centroids; not an official district.",
       "modeled": true
@@ -119,7 +119,9 @@
       "retrieved": "2026-12-13",
       "status": "ok",
       "notes": "Mediana por píxel de 20 escenas despejadas (2024-06-10 a 2026-08-27), path/row 035/040; nubes y sombras quitadas con QA_PIXEL. Es temperatura del suelo, no del aire.",
-      "modeled": false
+      "modeled": false,
+      "kept": true,
+      "kept_reason": "HTTP Error 502: Bad Gateway"
     },
     "nasa_power": {
       "id": "nasa_power",
@@ -128,7 +130,7 @@
       "license": "Dominio público (NASA)",
       "publisher": "NASA POWER",
       "vintage": "diario, con unos días de retraso",
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "status": "ok",
       "notes": "Producto de reanálisis (MERRA-2/GEOS) en celda de ~0.5°; es un valor para toda la ciudad.",
       "modeled": true
@@ -180,7 +182,7 @@
       "license": "Dominio público",
       "publisher": "Natural Earth",
       "vintage": "5.1",
-      "retrieved": "2026-12-13",
+      "retrieved": "2026-12-14",
       "status": "ok",
       "notes": "Contorno aproximado de la costa (escala 1:10 millones).",
       "modeled": false
@@ -268,7 +270,9 @@
         "landsat_lst",
         "nasa_power"
       ],
-      "retrieved": "2026-12-13"
+      "retrieved": "2026-12-13",
+      "kept": true,
+      "reason": "HTTP Error 502: Bad Gateway"
     },
     "green": {
       "status": "ok",
