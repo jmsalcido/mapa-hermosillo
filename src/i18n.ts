@@ -116,8 +116,10 @@ export const t = (k: Key): string => BY_SKIN[getSkin()][k] ?? T[k]
 export const fmt = (n: number | null | undefined, digits = 0) =>
   n == null ? '—' : n.toLocaleString('es-MX', { maximumFractionDigits: digits })
 
+// A bare "2026-11-30" parses as UTC midnight, which is the day before in Hermosillo: read it as local noon.
 export const fmtDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })
+  new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T12:00:00` : iso)
+    .toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })
 
 /** "San Pedro o el Saucito (San Pedro el Saucito)" → "San Pedro o el Saucito" */
 export const shortName = (n: string | null) => (n ? n.replace(/\s*\(.*\)\s*$/, '') : null)

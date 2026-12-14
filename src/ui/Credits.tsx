@@ -27,7 +27,7 @@ export function Credits({ manifest }: { manifest: Manifest }) {
                   <td>{s.vintage}</td>
                   <td>{s.license}</td>
                   <td>{fmtDate(s.retrieved)}</td>
-                  <td>{s.status === 'ok' ? '✓' : s.status === 'partial' ? 'parcial' : t('unavailable')}</td>
+                  <td>{s.kept ? 'no respondió; datos anteriores' : s.status === 'ok' ? '✓' : s.status === 'partial' ? 'parcial' : t('unavailable')}</td>
                 </tr>
               ))}
               <tr>

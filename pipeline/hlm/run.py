@@ -5,13 +5,14 @@ Builds the static layers (base map, People, Wealth) into public/data/.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import statistics
 
 from shapely.geometry import mapping
 
 from . import base, chronicle, coast, green, heat, names, osm, people, realms, wealth, water, wildlife, work
-from .common import OUT, Manifest, Provenance, round_coords, write_json
+from .common import OUT, TODAY, Manifest, Provenance, round_coords, write_json
 
 
 def quantile_breaks(values, n):
@@ -29,31 +30,85 @@ def quantile_breaks(values, n):
 
 
 CARRY = {"wildlife": (("wildlife",), lambda k: k.startswith("w_")),
-         "heat": (("heat", "weather"), lambda k: k == "lst"),
+         "heat": (("heat",), lambda k: k == "lst"),
+         "weather": (("weather",), lambda k: False),
          "green": (("green",), lambda k: k in ("ndvi", "p_green", "ndvi_ago", "p_tree")),
          "work": (("work",), lambda k: k.startswith("j_")),
          "water": (("water",), lambda k: k in ("a_n", "a_vol")),
          "names": ((), lambda k: k == "col")}  # colonias.json itself is simply left in place
 
+# What each data step owns in manifest.json: (layers, sources). Used to stamp the day the data was
+# retrieved and, when a source is down, to keep last good numbers with that day shown in the UI.
+OWNS = {"wildlife": (("wildlife",), ("inaturalist",)),
+        "heat": (("heat",), ("landsat_lst",)),
+        "weather": ((), ("nasa_power",)),
+        "green": (("green",), ("sentinel2_ndvi", "esa_worldcover")),
+        "work": (("work",), ("inegi_denue",)),
+        "water": (("water",), ("conagua_repda", "smn_sequia")),
+        "water_rights": ((), ("conagua_repda",)),
+        "water_drought": ((), ("smn_sequia",)),
+        "landmarks": (("landmarks",), ()),
+        "water_parks": (("water_parks",), ())}
 
-def _carry_over(agebs, skip):
-    """Copy per-AGEB fields and stats sections of skipped steps from the previous output."""
-    steps = [s for s in CARRY if s in skip]
-    if not steps or not (OUT / "stats.json").exists() or not (OUT / "agebs.geojson").exists():
-        return {}
+
+def _previous():
+    """Last run's stats.json and per-AGEB properties (empty on a first run)."""
+    if not (OUT / "stats.json").exists() or not (OUT / "agebs.geojson").exists():
+        return {}, {}
     old_stats = json.loads((OUT / "stats.json").read_text(encoding="utf-8"))
     old = {f["properties"]["cvegeo"]: f["properties"]
            for f in json.loads((OUT / "agebs.geojson").read_text(encoding="utf-8"))["features"]}
+    return old_stats, old
+
+
+def _carry_over(agebs, steps, prev, why="skipped"):
+    """Copy per-AGEB fields and stats sections of `steps` from the previous output.
+
+    Returns the stats sections that were actually there to keep."""
+    old_stats, old = prev
     out = {}
-    for step in steps:
+    for step in [s for s in CARRY if s in steps]:
         sections, want = CARRY[step]
         for sec in sections:
             if old_stats.get(sec):
                 out[sec] = old_stats[sec]
+        if sections and not any(old_stats.get(sec) for sec in sections):
+            continue  # nothing measured before either: the mode stays "sin datos"
         for a in agebs:
             a.update({k: v for k, v in old.get(a["cvegeo"], {}).items() if want(k)})
-        print(f"  (kept previous {step} numbers)")
+        print(f"  (kept previous {step} numbers: {why})")
     return out
+
+
+def _stamp(m, step):
+    """This run got fresh data for `step`: record the day on its layers and sources."""
+    layers, sources = OWNS[step]
+    for name in layers:
+        if m.layers.get(name, {}).get("status") in ("ok", "partial"):
+            m.layers[name].pop("kept", None)
+            m.layers[name]["retrieved"] = TODAY
+    for sid in sources:
+        if m.sources.get(sid, {}).get("status") in ("ok", "partial"):
+            m.sources[sid].pop("kept", None)
+            m.sources[sid]["retrieved"] = TODAY
+
+
+def _keep(m, old, step):
+    """`step`'s source failed this run and its last good numbers were kept: restore last run's
+    manifest entries, flagged `kept`, with the day those numbers were retrieved."""
+    since = old.get("generated", "")[:10]  # manifests written before `retrieved` existed
+    layers, sources = OWNS[step]
+    for name in layers:
+        prev = old.get("layers", {}).get(name)
+        if prev and prev.get("status") in ("ok", "partial"):
+            reason = m.layers.get(name, {}).get("reason") or "la fuente no respondió"
+            m.layers[name] = {**prev, "kept": True, "retrieved": prev.get("retrieved") or since, "reason": reason}
+    for sid in sources:
+        prev = old.get("sources", {}).get(sid)
+        if prev and prev.get("status") in ("ok", "partial"):
+            reason = m.sources.get(sid, {}).get("notes") or "la fuente no respondió"
+            m.sources[sid] = {**prev, "kept": True, "retrieved": prev.get("retrieved") or since,
+                              "kept_reason": reason}
 
 
 def main(argv=None):
@@ -62,12 +117,16 @@ def main(argv=None):
     args = ap.parse_args(argv)
     skip = set(filter(None, args.skip.split(",")))
 
+    if "heat" in skip:
+        skip.add("weather")
+
     m = Manifest()
-    prev = OUT / "manifest.json"
-    if prev.exists():  # keep provenance of layers this run does not rebuild
-        old = json.loads(prev.read_text(encoding="utf-8"))
-        m.sources.update(old.get("sources", {}))
-        m.layers.update(old.get("layers", {}))
+    old = {}
+    if (OUT / "manifest.json").exists():  # keep provenance of layers this run does not rebuild
+        old = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
+        m.sources.update(copy.deepcopy(old.get("sources", {})))
+        m.layers.update(copy.deepcopy(old.get("layers", {})))
+    prev = _previous()
 
     print("• base geometry")
     agebs = base.load_agebs(m)
@@ -81,6 +140,11 @@ def main(argv=None):
     if "osm" not in skip:
         print("• OpenStreetMap")
         places = osm.build_osm(m)
+        for name in ("landmarks", "water_parks"):  # their files are only rewritten on success
+            if m.layers.get(name, {}).get("status") == "unavailable":
+                _keep(m, old, name)
+            else:
+                _stamp(m, name)
     else:
         places = osm.cached_places()
 
@@ -123,15 +187,39 @@ def main(argv=None):
         print("• colonias (INEGI DENUE + catálogo de asentamientos)")
         names.build_names(m, agebs)
 
-    # A skipped data step keeps last run's numbers instead of blanking its map mode.
-    carried = _carry_over(agebs, skip)
+    # A skipped data step keeps last run's numbers instead of blanking its map mode, and so does a
+    # step whose source failed this run: the UI then shows the day those numbers were retrieved.
     fresh = (wild, lst, weather, veg, jobs, wat)  # La Gaceta only reports what this run actually measured
+    results = {"wildlife": wild, "heat": lst, "weather": weather, "green": veg, "work": jobs, "water": wat}
+    failed = {k for k, v in results.items() if k not in skip and not v}
+    for k in results:
+        if k not in skip and k not in failed:
+            _stamp(m, k)
+    carried = _carry_over(agebs, skip, prev)
+    rescued = _carry_over(agebs, failed, prev, why="source failed this run")
+    for k in failed:
+        if rescued.get(k):
+            _keep(m, old, k)
+    carried.update(rescued)
     wild = wild or carried.get("wildlife", {})
     lst = lst or carried.get("heat", {})
     weather = weather or carried.get("weather", {})
     veg = veg or carried.get("green", {})
     jobs = jobs or carried.get("work", {})
     wat = wat or carried.get("water", {})
+
+    # Agua has two independent sources: keep the half that failed.
+    old_wat = prev[0].get("water") or {}
+    if "water" not in skip and "water" not in failed:
+        if not wat.get("rights") and old_wat.get("rights"):
+            wat["rights"] = old_wat["rights"]
+            _carry_over(agebs, {"water"}, prev, why="REPDA failed this run")
+            _keep(m, old, "water_rights")
+        if not wat.get("drought") and old_wat.get("drought"):
+            wat["drought"] = old_wat["drought"]
+            _keep(m, old, "water_drought")
+        if wat.get("rights") and wat.get("drought"):
+            m.layers["water"].update(status="ok", sources=["conagua_repda", "smn_sequia", "inegi_censo2020"])
 
     print("• realms")
     loc_names = {k: v["name"] for k, v in totals.items() if k != "municipio" and "name" in v}

@@ -57,6 +57,13 @@ def _search(collection: str, start: dt.date, end: dt.date, query: dict | None = 
     return _json(STAC, body)["features"]
 
 
+def _tile(p: dict) -> str:
+    """MGRS tile, e.g. "12RWT". Planetary Computer moved from `s2:mgrs_tile` to the STAC `mgrs:` extension."""
+    if p.get("s2:mgrs_tile"):
+        return p["s2:mgrs_tile"]
+    return f"{p.get('mgrs:utm_zone', '')}{p.get('mgrs:latitude_band', '')}{p.get('mgrs:grid_square', '')}" or "?"
+
+
 def _ndvi_composite(start: dt.date, end: dt.date, transform, w, h, token: str):
     import rasterio
     items = _search("sentinel-2-l2a", start, end, {"eo:cloud_cover": {"lt": MAX_CLOUD}})
@@ -80,7 +87,7 @@ def _ndvi_composite(start: dt.date, end: dt.date, transform, w, h, token: str):
             bad = np.isin(scl, list(SCL_BAD)) | (red == 0) | (nir == 0) | ((n + r) <= 0)
             ndvi[bad] = np.nan
             stack.append(ndvi.astype("float32"))
-            used.append(f"{it['properties']['datetime'][:10]} {it['properties']['s2:mgrs_tile']}")
+            used.append(f"{it['properties']['datetime'][:10]} {_tile(it['properties'])}")
     if not stack:
         return None, []
     with np.errstate(all="ignore"):

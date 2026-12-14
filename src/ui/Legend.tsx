@@ -4,8 +4,8 @@ import { treeSVG } from '../art/trees'
 import { WORK_GROUPS, WORK_INFO, workSVG, type WorkGroup } from '../art/work'
 import { WATER_INFO, WATER_USES, waterSVG, type WaterUse } from '../art/water'
 import type { CoreData } from '../data'
-import { fmt, t } from '../i18n'
-import { DROUGHT_PLAIN, DROUGHT_RAMP, GREEN_PLAIN, GREEN_RAMP, GRS_RAMP, HEAT_RAMP, IMU_RAMP, NO_DATA, PEOPLE_RAMP, WATER_RAMP, WILD_RAMP, WORK_PLAIN, WORK_RAMP, modeState, type ModeId } from '../modes'
+import { fmt, fmtDate, t } from '../i18n'
+import { DROUGHT_PLAIN, DROUGHT_RAMP, GREEN_PLAIN, GREEN_RAMP, GRS_RAMP, HEAT_RAMP, IMU_RAMP, NO_DATA, PEOPLE_RAMP, WATER_RAMP, WILD_RAMP, WORK_PLAIN, WORK_RAMP, keptSources, modeState, type ModeId } from '../modes'
 
 // Plain-language legends: written for people who have never used a map app like this.
 export const WEALTH_PLAIN = ['Le falta muy poco', 'Le falta poco', 'Regular', 'Le falta mucho', 'Le falta muchísimo']
@@ -33,6 +33,7 @@ interface Props {
 export function Legend({ data, mode, wealthPrimary, groups, setGroups, workGroups, setWorkGroups, waterUses, setWaterUses }: Props) {
   const [open, setOpen] = useState(window.innerWidth > 760)
   const st = modeState(data.manifest, mode)
+  const kept = keptSources(data.manifest, mode)
 
   let body: React.ReactNode = null
   let source = ''
@@ -245,6 +246,12 @@ export function Legend({ data, mode, wealthPrimary, groups, setGroups, workGroup
       {open && (
         <div className="card-body">
           {body}
+          {st === 'ok' && kept.length > 0 && (
+            <p className="legend-note legend-kept">
+              La fuente no respondió en la última actualización: se muestran los datos que obtuvimos el{' '}
+              {[...new Set(kept.map(k => fmtDate(k.date)))].join(' y el ')}.
+            </p>
+          )}
           <p className="legend-source">Datos: {source}</p>
         </div>
       )}

@@ -9,7 +9,9 @@ Live: https://hermosillo-mapa-vivo.vinc-fdb.workers.dev
 ## Non-negotiable rules
 
 1. **Real data only.** Every number on screen comes from a cited source in `public/data/manifest.json`.
-   If a source fails, show "Datos no disponibles" / "sin datos". Never invent, interpolate or use placeholders.
+   If a source fails, keep its last *measured* numbers and say so with their date (`kept` in the manifest,
+   see `run.py → _keep`); with nothing measured before, show "Datos no disponibles" / "sin datos". Never
+   invent, interpolate or use placeholders.
 2. **Missing ≠ zero.** INEGI `*` cells (confidentiality) are `null`, a real `0` stays `0`. Keep that distinction
    through the pipeline and the UI.
 3. **Modelled or estimated values are labelled** in the UI ("cálculo aproximado", "modelado", "visto desde
@@ -108,7 +110,7 @@ Follow the existing pattern (Fauna / Calor / Verde / Chamba are good templates):
    `manifest.layer(<mode>, "ok" | "unavailable", [...])`, add per-AGEB fields with a short prefix, return
    a stats dict. On failure: mark unavailable, return `{}` — never raise past `run.py` for a data outage.
 2. `run.py`: call it, add breaks to `stats["breaks"]`, add the section to `stats`, add the field rules to
-   `CARRY` so `--skip` keeps old numbers.
+   `CARRY` and `OWNS` so `--skip` and a source outage keep old numbers.
 3. `chronicle.py`: Gaceta entries only from measured numbers, each with a `source`; kinds share a family
    prefix (`work`, `work_new`, …) so partial runs replace only their own entries.
 4. Frontend: types in `data.ts`, ramp + expression in `modes.ts`, fill layer + lazy point layer in
@@ -126,6 +128,10 @@ Follow the existing pattern (Fauna / Calor / Verde / Chamba are good templates):
   comes from the Zenodo copy of CONAGUA's releases; dam levels are not available to scripts.
 - **SMN drought table: an empty cell means "sin sequía"**, not missing data.
 - **Mode bar on phones**: 8 modes fill a 375 px screen exactly; a 9th mode needs a new mobile layout.
+- **Planetary Computer STAC items** moved the tile id from `s2:mgrs_tile` to the `mgrs:` extension
+  (`mgrs:utm_zone` + `mgrs:latitude_band` + `mgrs:grid_square`); read item properties with `.get()` fallbacks.
+- **MapLibre 6 is ESM-only**: `import * as maplibregl`, and `setWorkerUrl()` with the `?url` import of
+  `maplibre-gl-worker.mjs` (in `MapView.tsx`) or the built site gets no map.
 - **Planetary Computer SAS tokens** are per collection: `/api/sas/v1/token/landsat-c2-l2`, `sentinel-2-l2a`,
   `esa-worldcover`.
 - **Standalone SVGs must be valid XML** (e.g. no duplicate `stroke-width`) or `addImage` silently fails —

@@ -13,12 +13,14 @@ export interface Source {
   status: LayerStatus
   notes: string
   modeled: boolean
+  /** The source failed on the last run, so these are the numbers retrieved on `retrieved`. */
+  kept?: boolean
 }
 
 export interface Manifest {
   generated: string
   sources: Record<string, Source>
-  layers: Record<string, { status: LayerStatus; sources: string[]; [k: string]: unknown }>
+  layers: Record<string, { status: LayerStatus; sources: string[]; kept?: boolean; retrieved?: string; [k: string]: unknown }>
 }
 
 export interface WildStats {

@@ -2,8 +2,16 @@
 
 Every number in the app comes from an open, citable source. Each pipeline run writes
 `public/data/manifest.json` with the source URL, license, vintage, retrieval date and status of
-every input; the in-app "Créditos de datos" table is rendered from it. When a source fails, its
-layer is marked `unavailable` and the UI says **"Datos no disponibles"**: no placeholder values.
+every input; the in-app "Créditos de datos" table is rendered from it. When a source fails and there
+are no earlier measured numbers, its layer is marked `unavailable` and the UI says **"Datos no
+disponibles"**: no placeholder values.
+
+**A weekly source that fails keeps its last measured numbers** (Fauna, Calor, the NASA POWER
+temperature, Verde, Chamba, Agua and each half of Agua, OSM landmarks and water/parks). Those are
+real numbers from an earlier run, never estimates: the manifest entries of that run are restored
+with `kept: true`, the day they were retrieved (`retrieved`) and why this run failed (`reason` /
+`kept_reason`). The legend then says the source did not respond and shows that day, and the credits
+table says "no respondió; datos anteriores". La Gaceta writes no entries for a step that failed.
 
 Spatial unit: INEGI **AGEB urbana** (key `CVEGEO`, 13 characters). Sonora = `26`, Hermosillo = `030`.
 

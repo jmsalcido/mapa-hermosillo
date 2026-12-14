@@ -16,6 +16,14 @@ export const MODES: { id: ModeId; label: Key; hint: string }[] = [
 
 export type ModeState = 'ok' | 'unavailable' | 'soon'
 
+/** Sources of a mode that failed on the last run and show their previous numbers, with that day. */
+export function keptSources(m: Manifest, id: ModeId): { date: string }[] {
+  const layer = m.layers[id]
+  const out = (layer?.sources ?? []).map(s => m.sources[s]).filter(s => s?.kept).map(s => ({ date: s.retrieved }))
+  if (!out.length && layer?.kept && layer.retrieved) out.push({ date: layer.retrieved })
+  return out
+}
+
 export function modeState(m: Manifest, id: ModeId): ModeState {
   const s = m.layers[id]?.status
   if (s === 'ok' || s === 'partial') return 'ok'

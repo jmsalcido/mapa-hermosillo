@@ -24,7 +24,9 @@ uv run --directory pipeline python -m hlm.run --skip blocks,streets,osm,wildlife
 ```
 
 Skipping `wildlife`, `heat`, `green`, `work` or `water` keeps that mode's numbers from the previous run (they are not
-blanked), and La Gaceta only writes entries for steps that actually ran.
+blanked), and La Gaceta only writes entries for steps that actually ran. A step whose source **fails** does
+the same (see `run.py → _keep`): last run's numbers stay, flagged `kept` with their retrieval day in
+`manifest.json`, so one bad week (e.g. a Planetary Computer 502) no longer blanks a map mode.
 
 Downloads are cached in `pipeline/.cache/`; static sources are reused for years and OSM for 6 days.
 Delete a cached file to force a fresh download. `HLM_CACHE` and `HLM_OUT` override the two folders.
