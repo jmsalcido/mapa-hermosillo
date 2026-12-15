@@ -676,10 +676,6 @@
     },
     "series": [
       {
-        "date": "2026-11-23",
-        "tmax": 25.7
-      },
-      {
         "date": "2026-11-24",
         "tmax": 28.4
       },
@@ -754,31 +750,31 @@
     ]
   },
   "wildlife": {
-    "total": 12898,
+    "total": 12902,
     "excluded_unlicensed": 4707,
     "obscured": 371,
-    "placed": 12527,
-    "in_ageb": 6110,
+    "placed": 12531,
+    "in_ageb": 6111,
     "species": 895,
     "groups": {
-      "ins": 3816,
-      "ave": 6833,
-      "rep": 1636,
-      "mam": 268,
+      "ins": 3817,
+      "ave": 6834,
+      "rep": 1637,
+      "mam": 269,
       "otr": 345
     },
     "week": {
-      "from": "2026-12-07",
-      "to": "2026-12-14",
-      "new": 13,
+      "from": "2026-12-08",
+      "to": "2026-12-15",
+      "new": 15,
       "groups": {
-        "rep": 1,
-        "mam": 2,
-        "ave": 10
+        "mam": 3,
+        "ave": 11,
+        "ins": 1
       },
       "top": [
+        "Paloma Alas Blancas",
         "Ánade azulón doméstico",
-        "Serpiente ciega afroasiática",
         "Venado bura"
       ],
       "firsts": []

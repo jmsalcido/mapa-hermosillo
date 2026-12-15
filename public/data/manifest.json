@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T19:33:07+00:00",
+  "generated": "2026-12-15T01:01:07+00:00",
   "sources": {
     "inegi_mg_ageb": {
       "id": "inegi_mg_ageb",
@@ -8,7 +8,7 @@
       "license": "INEGI Términos de libre uso de la información (compatible CC-BY 4.0)",
       "publisher": "INEGI",
       "vintage": "INEGI. Marco Geoestadístico, diciembre de 2025",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "status": "ok",
       "notes": "Boundaries are Dec 2025; census statistics are 2020 and joined by CVEGEO. AGEBs created after 2020 have no census figures.",
       "modeled": false
@@ -20,7 +20,7 @@
       "license": "INEGI Términos de libre uso de la información",
       "publisher": "INEGI",
       "vintage": "2020",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "status": "ok",
       "notes": "'*' cells (confidentiality, < 3 dwellings) are treated as missing, never as zero.",
       "modeled": false
@@ -32,7 +32,7 @@
       "license": "CC-BY 4.0",
       "publisher": "CONAPO",
       "vintage": "2020",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "status": "ok",
       "notes": "File: https://repodatos.atdt.gob.mx/api_update/conapo/indices_marginacion/imu_2020.csv",
       "modeled": false
@@ -44,7 +44,7 @@
       "license": "CC-BY 4.0",
       "publisher": "CONEVAL",
       "vintage": "2020",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "status": "ok",
       "notes": "File: https://repodatos.atdt.gob.mx/api_update/coneval/rezago_social/grs_ageb_2020.csv",
       "modeled": false
@@ -56,9 +56,9 @@
       "license": "ODbL 1.0 — © OpenStreetMap contributors",
       "publisher": "OpenStreetMap contributors",
       "vintage": "live",
-      "retrieved": "2026-12-14",
-      "status": "partial",
-      "notes": "Overpass failed on every endpoint: Expecting value: line 1 column 1 (char 0)",
+      "retrieved": "2026-12-15",
+      "status": "ok",
+      "notes": "bbox (28.9, -111.15, 29.25, -110.85)",
       "modeled": false
     },
     "hlm_realms": {
@@ -68,7 +68,7 @@
       "license": "CC-BY 4.0 (derived)",
       "publisher": "Hermosillo: The Living Map",
       "vintage": "derived",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "status": "ok",
       "notes": "k-means of population-weighted AGEB centroids; not an official district.",
       "modeled": true
@@ -104,9 +104,9 @@
       "license": "Por observación: CC0 / CC BY / CC BY-NC (se excluyen las de todos los derechos reservados)",
       "publisher": "iNaturalist",
       "vintage": "en vivo",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "status": "ok",
-      "notes": "17,605 observaciones; 4,707 sin licencia abierta excluidas; 371 con ubicación oculta (no se dibujan).",
+      "notes": "17,609 observaciones; 4,707 sin licencia abierta excluidas; 371 con ubicación oculta (no se dibujan).",
       "modeled": false
     },
     "landsat_lst": {
@@ -130,7 +130,7 @@
       "license": "Dominio público (NASA)",
       "publisher": "NASA POWER",
       "vintage": "diario, con unos días de retraso",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "status": "ok",
       "notes": "Producto de reanálisis (MERRA-2/GEOS) en celda de ~0.5°; es un valor para toda la ciudad.",
       "modeled": true
@@ -170,7 +170,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "edición 2026-11 (publicada 2026-11-25)",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "status": "ok",
       "notes": "39145 establecimientos en el municipio 030; 202 sin AGEB urbana. Empleos por AGEB estimados con el punto medio del rango PER_OCU (251+ = 300).",
       "modeled": false
@@ -182,7 +182,7 @@
       "license": "Dominio público",
       "publisher": "Natural Earth",
       "vintage": "5.1",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "status": "ok",
       "notes": "Contorno aproximado de la costa (escala 1:10 millones).",
       "modeled": false
@@ -194,7 +194,7 @@
       "license": "Términos de Libre Uso MX (datos de CONAGUA); documentación del archivo CC BY 4.0",
       "publisher": "CONAGUA (copia íntegra en Zenodo, Gómez-Arias y Moctezuma)",
       "vintage": "corte 2025-06 (último registro 2025-06-11)",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "status": "ok",
       "notes": "2146 pozos y tomas en el municipio 030, 4 sin coordenadas válidas. Volúmenes = lo que autoriza cada título al año, no lo que se bombea. Personas físicas sin nombre y con ubicación redondeada.",
       "modeled": false
@@ -206,7 +206,7 @@
       "license": "Términos de Libre Uso MX",
       "publisher": "SMN / CONAGUA",
       "vintage": "al 2026-11-30",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "status": "ok",
       "notes": "Cada 15 días desde 2003. Celda vacía = sin sequía (según la hoja NOTAS del archivo).",
       "modeled": false
@@ -218,7 +218,7 @@
       "license": "Términos de Libre Uso de la Información del INEGI",
       "publisher": "INEGI",
       "vintage": "11/2025",
-      "retrieved": "2026-12-14",
+      "retrieved": "2026-12-15",
       "status": "ok",
       "notes": "Official colonia names and types (no shapes); used only to write names.",
       "modeled": false
@@ -231,9 +231,7 @@
         "osm"
       ],
       "count": 86,
-      "retrieved": "2026-12-14",
-      "kept": true,
-      "reason": "Overpass failed on every endpoint: Expecting value: line 1 column 1 (char 0)"
+      "retrieved": "2026-12-15"
     },
     "water_parks": {
       "status": "ok",
@@ -241,7 +239,7 @@
         "osm"
       ],
       "count": 364,
-      "retrieved": "2026-12-14"
+      "retrieved": "2026-12-15"
     },
     "realm": {
       "status": "ok",
@@ -292,8 +290,8 @@
         "inaturalist",
         "inegi_mg_ageb"
       ],
-      "count": 12527,
-      "retrieved": "2026-12-14"
+      "count": 12531,
+      "retrieved": "2026-12-15"
     },
     "work": {
       "status": "ok",
@@ -305,7 +303,7 @@
         "j_emp",
         "j_dens"
       ],
-      "retrieved": "2026-12-14"
+      "retrieved": "2026-12-15"
     },
     "roads": {
       "status": "ok",
@@ -337,7 +335,7 @@
         "smn_sequia",
         "inegi_censo2020"
       ],
-      "retrieved": "2026-12-14"
+      "retrieved": "2026-12-15"
     },
     "names": {
       "status": "ok",

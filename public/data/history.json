@@ -105,13 +105,13 @@
     },
     {
       "week": "2026-W51",
-      "date": "2026-12-14",
-      "wildlife_total": 12898,
-      "wildlife_new": 13,
+      "date": "2026-12-15",
+      "wildlife_total": 12902,
+      "wildlife_new": 15,
       "wildlife_groups": {
-        "rep": 1,
-        "mam": 2,
-        "ave": 10
+        "mam": 3,
+        "ave": 11,
+        "ins": 1
       },
       "tmax_week": 29.1,
       "tmax_week_date": "2026-12-10",
