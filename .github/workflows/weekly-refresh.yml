@@ -36,7 +36,7 @@ jobs:
       - name: Refresh weekly layers and write La Gaceta
         run: |
           rm -f pipeline/.cache/osm_*.json pipeline/.cache/inat_observations.json
-          uv run --directory pipeline python -m hlm.run --skip blocks,streets
+          uv run --directory pipeline python -m hlm.run --skip blocks,streets,green   # Verde runs by hand: Planetary Computer refuses SAS tokens to GitHub runners
         env:
           PC_SDK_SUBSCRIPTION_KEY: ${{ secrets.PC_SDK_SUBSCRIPTION_KEY }}
           PYTHONUNBUFFERED: "1"   # stream the pipeline's progress lines into the live log

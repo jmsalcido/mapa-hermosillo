@@ -111,6 +111,13 @@ def _keep(m, old, step):
                               "kept_reason": reason}
 
 
+def _same_composite(old) -> bool:
+    """The previous output holds a Calor composite of the same summers this run would build."""
+    src, lay = old.get("sources", {}).get("landsat_lst", {}), old.get("layers", {}).get("heat", {})
+    return (src.get("status") == "ok" and lay.get("status") in ("ok", "partial")
+            and src.get("vintage") == f"jun–ago {heat.SUMMERS[0]}–{heat.SUMMERS[-1]}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip", default="", help="comma list: blocks,streets,osm,wildlife,heat,green,work,water,names")
@@ -192,6 +199,15 @@ def main(argv=None):
     fresh = (wild, lst, weather, veg, jobs, wat)  # La Gaceta only reports what this run actually measured
     results = {"wildlife": wild, "heat": lst, "weather": weather, "green": veg, "work": jobs, "water": wat}
     failed = {k for k, v in results.items() if k not in skip and not v}
+    if "heat" in failed and _same_composite(old):
+        # Calor is a fixed summer composite: Planetary Computer refusing a token only means it can't be rebuilt,
+        # and the last one is still the current one. Keep it as it was, not as "the source didn't answer".
+        failed.discard("heat")
+        skip.add("heat")
+        m.layers["heat"] = {k: v for k, v in old["layers"]["heat"].items() if k not in ("kept", "reason")}
+        m.sources["landsat_lst"] = {k: v for k, v in old["sources"]["landsat_lst"].items()
+                                    if k not in ("kept", "kept_reason")}
+        print("  (Calor: same summers as the last composite; reusing it)")
     for k in results:
         if k not in skip and k not in failed:
             _stamp(m, k)

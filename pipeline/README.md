@@ -21,6 +21,7 @@ uv run --directory pipeline python -m hlm.run --skip blocks,streets   # faster: 
 uv run --directory pipeline python -m hlm.run --skip osm,wildlife     # no Overpass / iNaturalist calls (uses cached names)
 uv run --directory pipeline python -m hlm.run --skip blocks,streets,osm,wildlife,heat,green   # only Chamba
 uv run --directory pipeline python -m hlm.run --skip blocks,streets,osm,wildlife,heat,green,work   # only Agua
+npm run data:verde   # only Verde (= --skip blocks,streets,osm,wildlife,heat,work,water,names)
 ```
 
 Skipping `wildlife`, `heat`, `green`, `work` or `water` keeps that mode's numbers from the previous run (they are not
