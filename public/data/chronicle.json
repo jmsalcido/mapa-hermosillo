@@ -2,14 +2,6 @@
   "entries": [
     {
       "week": "2026-W51",
-      "date": "2026-12-14",
-      "kind": "green_year",
-      "title": "¿Qué tan verde está la ciudad?",
-      "es": "La ciudad está 6% más verde que en estas mismas fechas del año pasado. Donde más subió: Frontera del Poniente (+17%).",
-      "source": "Satélites Sentinel-2 (Copernicus)"
-    },
-    {
-      "week": "2026-W51",
       "date": "2026-12-15",
       "kind": "wildlife",
       "title": "Animales de la semana",
@@ -27,10 +19,26 @@
     {
       "week": "2026-W51",
       "date": "2026-12-15",
+      "kind": "heat",
+      "title": "El barrio más caliente",
+      "es": "En verano, el suelo de un barrio de Comarca del Poniente llega a 60 °C en promedio. El más fresco de la ciudad se queda en 49 °C.",
+      "source": "Satélites Landsat, veranos 2024–2026"
+    },
+    {
+      "week": "2026-W51",
+      "date": "2026-12-15",
       "kind": "wildlife_top",
       "title": "Los más vistos",
       "es": "Lo más fotografiado esta semana: Paloma Alas Blancas, Ánade azulón doméstico, Venado bura.",
       "source": "iNaturalist"
+    },
+    {
+      "week": "2026-W51",
+      "date": "2026-12-14",
+      "kind": "green_year",
+      "title": "¿Qué tan verde está la ciudad?",
+      "es": "La ciudad está 6% más verde que en estas mismas fechas del año pasado. Donde más subió: Frontera del Poniente (+17%).",
+      "source": "Satélites Sentinel-2 (Copernicus)"
     },
     {
       "week": "2026-W50",
@@ -47,14 +55,6 @@
       "title": "El barrio más caliente",
       "es": "En verano, el suelo de un barrio de Comarca del Poniente llega a 60 °C en promedio. El más fresco de la ciudad se queda en 49 °C.",
       "source": "Satélites Landsat, veranos 2024–2026"
-    },
-    {
-      "week": "2026-W51",
-      "date": "2026-12-14",
-      "kind": "heat",
-      "title": "El barrio más caliente",
-      "es": "En verano, el suelo de un barrio de Frontera del Noroeste III llega a 60 °C en promedio. El más fresco de la ciudad se queda en 50 °C.",
-      "source": "Satélites Landsat, veranos 2023–2025"
     },
     {
       "week": "2026-W50",
