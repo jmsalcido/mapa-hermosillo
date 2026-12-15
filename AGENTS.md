@@ -59,7 +59,7 @@ npm run data                # full pipeline (= uv run --directory pipeline pytho
 # faster partial runs; skipped data modes KEEP last run's numbers (see run.py → _carry_over)
 uv run --directory pipeline python -m hlm.run --skip blocks,streets,osm
 uv run --directory pipeline python -m hlm.run --skip blocks,streets,osm,wildlife,heat,green   # only Chamba
-npm run data:verde          # only Verde: run it here every week or two, then commit and push (see Weekly Action)
+npm run data:verde          # only Verde: backup when the Action can't get a Planetary Computer token (see Weekly Action)
 
 # deploy (Cloudflare Workers static assets, account "vinc")
 npm run build && CLOUDFLARE_ACCOUNT_ID=<vinc account id> npx wrangler deploy
@@ -134,9 +134,10 @@ Follow the existing pattern (Fauna / Calor / Verde / Chamba are good templates):
 - **MapLibre 6 is ESM-only**: `import * as maplibregl`, and `setWorkerUrl()` with the `?url` import of
   `maplibre-gl-worker.mjs` (in `MapView.tsx`) or the built site gets no map.
 - **Planetary Computer SAS tokens** are per collection: `/api/sas/v1/token/landsat-c2-l2`, `sentinel-2-l2a`,
-  `esa-worldcover`. **They are refused to GitHub Actions runners** (`502 {"error":"Backend returned 400."}`,
-  every time, since Dec 2026) while STAC search works there. Not a bug in our request: Verde runs from a
-  normal machine, and Calor reuses its committed composite until `SUMMERS` changes (`run.py → _same_composite`).
+  `esa-worldcover`. **GitHub Actions runners are sometimes refused one** (`502 {"error":"Backend returned
+  400."}`, every retry in that run; seen Dec 2026, apparently per runner) while STAC search still works. Not a bug in
+  our request, and retrying in the same run doesn't help. Calor then reuses its committed composite while `SUMMERS`
+  is unchanged (`run.py → _same_composite`); Verde keeps its last numbers, flagged `kept`.
 - **Standalone SVGs must be valid XML** (e.g. no duplicate `stroke-width`) or `addImage` silently fails —
   use the `ow()` helper pattern and keep `onerror` handlers.
 - **MapLibre markers set inline opacity**: hide them with a class (`display:none` / child opacity), not
@@ -151,12 +152,12 @@ Follow the existing pattern (Fauna / Calor / Verde / Chamba are good templates):
 ## Weekly Action (`.github/workflows/weekly-refresh.yml`)
 
 Mondays 06:00 UTC: restore `pipeline/.cache`, drop OSM + iNaturalist caches, run
-`hlm.run --skip blocks,streets,green`, commit `public/data`, build and `wrangler deploy`.
-Verde is skipped (Planetary Computer won't hand GitHub runners a token): refresh it by hand with
-`npm run data:verde`, commit `public/data`, push, and run the Action (`gh workflow run weekly-refresh.yml`) to
-deploy. The Verde legend shows the satellite dates, so a late refresh is never passed off as current.
-Calor's composite is reused as long as `SUMMERS` is unchanged; when you move `SUMMERS` each autumn, run the
-heat step here too.
+`hlm.run --skip blocks,streets`, commit `public/data`, build and `wrangler deploy`.
+If Planetary Computer refused the runner a token, Verde shows last week's numbers with a "no respondió" note.
+When that keeps happening, refresh it here with `npm run data:verde`, commit `public/data`, push, and run the
+Action (`gh workflow run weekly-refresh.yml`) to deploy. The Verde legend shows the satellite dates either way.
+Calor's composite is reused while `SUMMERS` is unchanged; if the Action can't rebuild it after you move
+`SUMMERS` each autumn, run the heat step here.
 Repo secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, optional `PC_SDK_SUBSCRIPTION_KEY`.
 
 ## Analytics
