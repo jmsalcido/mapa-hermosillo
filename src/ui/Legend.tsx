@@ -78,14 +78,14 @@ export function Legend({ data, mode, wealthPrimary, groups, setGroups, workGroup
     const n = (data.stats.breaks.ndvi ?? []).length + 1
     body = (
       <>
-        <p><b>¿Qué tan verde está cada barrio?</b> Más verde, más plantas vivas. Medido desde satélite en los últimos 30 días.</p>
+        <p><b>¿Qué tan verde está cada barrio?</b> Más verde, más plantas vivas. Medido desde satélite del {fmtDate(g.window[0])} al {fmtDate(g.window[1])}.</p>
         <Swatches rows={[...GREEN_RAMP.slice(0, n).map((c, i) => ({ c, label: GREEN_PLAIN[i] })), { c: NO_DATA, label: t('no_data') }]} />
         <p className="legend-sub legend-tree">
           <span dangerouslySetInnerHTML={{ __html: treeSVG(26) }} />
-          Los arbolitos marcan dónde el satélite ve árboles. Entre más verdes están hoy, más grande el dibujo.
+          Los arbolitos marcan dónde el satélite ve árboles. Entre más verdes se ven en esas fechas, más grande el dibujo.
         </p>
         <p className="legend-note">
-          No es un conteo de árboles (Hermosillo no tiene uno público): es lo que se ve desde el espacio. Hoy se ve verde el {fmt(g.city_p_green)}% de la ciudad.
+          No es un conteo de árboles (Hermosillo no tiene uno público): es lo que se ve desde el espacio. En esas fechas se veía verde el {fmt(g.city_p_green)}% de la ciudad.
         </p>
       </>
     )
