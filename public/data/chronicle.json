@@ -2,6 +2,14 @@
   "entries": [
     {
       "week": "2026-W51",
+      "date": "2026-12-14",
+      "kind": "green_year",
+      "title": "¿Qué tan verde está la ciudad?",
+      "es": "La ciudad está 6% más verde que en estas mismas fechas del año pasado. Donde más subió: Frontera del Poniente (+17%).",
+      "source": "Satélites Sentinel-2 (Copernicus)"
+    },
+    {
+      "week": "2026-W51",
       "date": "2026-12-15",
       "kind": "wildlife",
       "title": "Animales de la semana",
